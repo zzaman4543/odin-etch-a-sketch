@@ -14,12 +14,15 @@ body {
 #grid-container {
     display: flex;
     flex-wrap: wrap;
+    width: 1200px;
+    height: 1200px;
+    margin: auto;
     position: relative;
+    --squares-per-row: 6.25%;
 }
 
 #grid-container div {
-    flex: 1 0 6.25%;
-    aspect-ratio: 1;
+    flex: 1 0 var(--squares-per-row);
 }
 
 #canvas-id {
@@ -41,7 +44,7 @@ body {
     font-weight: 900;
     font-family: 'Courier New', Courier, monospace;
     padding: 30px;
-    margin-top: 15px;
+    margin: 15px 0;
     border-radius: 12px;
 }
 

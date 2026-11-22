@@ -28,26 +28,33 @@ function initializeNewGridButton() {
 }
 
 function toggleHighlight(event) {
-    if (event.target.tagName === "DIV") {
-        event.target.classList.toggle("highlight");
-    }
+    event.target.classList.toggle("highlight");
 }
 
 function drawTrail() {
     const container = document.getElementById("grid-container");
     container.addEventListener("mousemove", drawTrailLine);
 
+    const gridRect = container.getBoundingClientRect();
+    const gridClientX = gridRect.left + window.scrollX;
+    const gridClientY = gridRect.top + window.scrollY;
+
     let isFirstMouseMove = true;
     let previousX;
     let previousY;
 
     function drawTrailLine(event) {
-        const currentX = event.clientX;
-        const currentY = event.clientY;
+        const mouseClientX = event.clientX + window.scrollX;
+        const mouseClientY = event.clientY + window.scrollY;
+
+        let mouseCanvasX = mouseClientX - gridClientX;
+        let mouseCanvasY = mouseClientY - gridClientY;
+
+        const currentX = mouseCanvasX;
+        const currentY = mouseCanvasY;
 
         const canvas = document.getElementById("canvas-id");
         const context = canvas.getContext("2d");
-
         context.lineWidth = 3;
 
         if (isFirstMouseMove) {
@@ -63,6 +70,7 @@ function drawTrail() {
         previousY = currentY;
     }
 }
+
 
 function getNumberOfSquaresPerSide() {
     const numberOfSquaresPerSide = parseInt(
@@ -81,20 +89,28 @@ function getNumberOfSquaresPerSide() {
 
 
 function generateNewGrid(numberOfSquaresPerSide) {
+    const grid = document.getElementById("grid-container");
+    
+    while (grid.lastElementChild && 
+           grid.lastElementChild.tagName !== "CANVAS") {
 
-}
+        grid.removeChild(grid.lastElementChild);
 
-function updateCanvasSizeOnElementResize() {
-    const canvas = document.getElementById("canvas-id");
+    }
 
-    const resizeObserver = new ResizeObserver(entries => {
-        for (const entry of entries) {
-            canvas.width = entry.borderBoxSize[0].inlineSize;
-            canvas.height = entry.borderBoxSize[0].blockSize;
-        }
-    });
+    const totalNumberOfSquares = numberOfSquaresPerSide * numberOfSquaresPerSide;
 
-    resizeObserver.observe(canvas);
+    for (let i = 0; i < totalNumberOfSquares; i++) {
+        const div = document.createElement("div");
+        grid.appendChild(div);
+    }
+
+    const percentageOfSquaresPerRow = (
+        numberOfSquaresPerSide / totalNumberOfSquares
+    ) * 
+    100;
+
+    grid.style.setProperty("--squares-per-row", `${percentageOfSquaresPerRow}%`);
 }
 
 generateGrid();
@@ -102,5 +118,4 @@ initializeCanvasSize();
 initializeGridEvents();
 initializeNewGridButton();
 drawTrail();
-updateCanvasSizeOnElementResize();
 
