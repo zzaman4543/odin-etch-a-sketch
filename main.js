@@ -1,8 +1,10 @@
-function generateGrid() {
-    for (let i = 0; i < 256; i++) {
+function generateGrid(numberOfSquaresPerSide) {    
+    const grid = document.getElementById("grid-container");
+    const totalNumberOfSquares = numberOfSquaresPerSide * numberOfSquaresPerSide;
+
+    for (let i = 0; i < totalNumberOfSquares; i++) {
         const div = document.createElement("div");
-        const container = document.getElementById("grid-container");
-        container.appendChild(div);
+        grid.appendChild(div);
     }
 }
 
@@ -98,13 +100,9 @@ function generateNewGrid(numberOfSquaresPerSide) {
 
     }
 
-    const totalNumberOfSquares = numberOfSquaresPerSide * numberOfSquaresPerSide;
+    generateGrid(numberOfSquaresPerSide);
 
-    for (let i = 0; i < totalNumberOfSquares; i++) {
-        const div = document.createElement("div");
-        grid.appendChild(div);
-    }
-
+    const totalNumberOfSquares = numberOfSquaresPerSide * numberOfSquaresPerSide
     const percentageOfSquaresPerRow = (
         numberOfSquaresPerSide / totalNumberOfSquares
     ) * 
@@ -113,7 +111,7 @@ function generateNewGrid(numberOfSquaresPerSide) {
     grid.style.setProperty("--squares-per-row", `${percentageOfSquaresPerRow}%`);
 }
 
-generateGrid();
+generateGrid(16);
 initializeCanvasSize();
 initializeGridEvents();
 initializeNewGridButton();
