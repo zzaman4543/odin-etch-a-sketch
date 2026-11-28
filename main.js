@@ -36,12 +36,13 @@ function toggleHighlight(event) {
 function drawTrail() {
     const container = document.getElementById("grid-container");
     container.addEventListener("mousemove", drawTrailLine);
+    container.addEventListener("mouseleave", beginNewPath);
 
     const gridRect = container.getBoundingClientRect();
     const gridClientX = gridRect.left + window.scrollX;
     const gridClientY = gridRect.top + window.scrollY;
 
-    let isFirstMouseMove = true;
+    let isNewMouseEntryCanvas = true;
     let previousX;
     let previousY;
 
@@ -59,9 +60,9 @@ function drawTrail() {
         const context = canvas.getContext("2d");
         context.lineWidth = 3;
 
-        if (isFirstMouseMove) {
+        if (isNewMouseEntryCanvas) {
             context.beginPath(); 
-            isFirstMouseMove = false;
+            isNewMouseEntryCanvas = false;
         } else {
             context.moveTo(previousX, previousY);
             context.lineTo(currentX, currentY);
@@ -70,6 +71,10 @@ function drawTrail() {
 
         previousX = currentX;
         previousY = currentY;
+    }
+
+    function beginNewPath() {
+        isNewMouseEntryCanvas = true;
     }
 }
 
