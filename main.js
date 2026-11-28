@@ -30,7 +30,23 @@ function initializeNewGridButton() {
 }
 
 function toggleHighlight(event) {
+    const rgbValues = [];
+
+    for (let i = 0; i < 3; i++) {
+        rgbValues[i] = generateRandomRgbValue();
+    }
+
+    event.target.style.setProperty(
+        "--square-color", 
+        `rgb(${rgbValues[0]} ${rgbValues[1]} ${rgbValues[2]})`
+    );
+
     event.target.classList.toggle("highlight");
+}
+
+function generateRandomRgbValue() {
+    const randomRgbValue = Math.floor(Math.random() * 255) + 1;
+    return randomRgbValue;
 }
 
 function drawTrail() {

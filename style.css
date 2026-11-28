@@ -49,6 +49,7 @@ body {
 }
 
 .highlight {
-    background-color: #7dedfa;
+    --square-color: rgb(125 237 250);
+    background-color: var(--square-color);
 }
 
