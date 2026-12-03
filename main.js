@@ -16,7 +16,12 @@ function initializeCanvasSize() {
 
 function initializeGridEvents() {
     const container = document.getElementById("grid-container");
-    container.addEventListener("mouseover", toggleHighlight);
+
+    container.addEventListener("mouseover", (event) => {
+        darkenSquare(event);
+        toggleHighlight(event);
+    });
+
     container.addEventListener("mouseout", toggleHighlight);
 }
 
@@ -47,6 +52,31 @@ function toggleHighlight(event) {
 function generateRandomRgbValue() {
     const randomRgbValue = Math.floor(Math.random() * 255) + 1;
     return randomRgbValue;
+}
+
+function darkenSquare(event) {
+    const gridSquare = event.target;
+    const gridSquareStyle = window.getComputedStyle(gridSquare);
+    
+
+    if (gridSquare.classList.contains("darker") === false) {
+        gridSquare.classList.add("darker");
+    }
+
+    let squareOpacity = parseFloat(
+            gridSquareStyle.getPropertyValue("--darkness")
+        );
+
+    if ((squareOpacity + 0.1) <= 1) {
+        squareOpacity += 0.1;
+    };
+
+    if (squareOpacity !== 0 && squareOpacity !== 1) {
+        squareOpacity = Number(squareOpacity.toFixed(1));
+    }
+
+    gridSquare.style.setProperty("--darkness", `${squareOpacity}`);
+    console.log(gridSquareStyle.getPropertyValue("--darkness"));
 }
 
 function drawTrail() {
